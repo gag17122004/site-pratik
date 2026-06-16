@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin | Pratik Distribuidora</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.dash-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 0; min-height: calc(100vh - 56px); }
+
+/* SIDEBAR ADMIN */
+.admin-sidebar { background: var(--marrom-esc); padding: 24px 0; position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; }
+.as-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; color: rgba(255,255,255,.25); text-transform: uppercase; letter-spacing: 2px; padding: 0 20px; margin-bottom: 20px; }
+.as-group { margin-bottom: 24px; }
+.as-group-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.2); text-transform: uppercase; letter-spacing: 1.5px; padding: 0 20px; margin-bottom: 8px; }
+.as-item { display: flex; align-items: center; gap: 10px; padding: 11px 20px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.6); cursor: pointer; transition: all .2s; border-left: 3px solid transparent; }
+.as-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+.as-item.active { background: rgba(240,90,26,.12); color: var(--laranja); border-color: var(--laranja); font-weight: 700; }
+.as-icon { font-size: 15px; width: 18px; text-align: center; }
+.as-count { margin-left: auto; background: var(--laranja); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
+
+/* MAIN */
+.admin-main { background: var(--bg); padding: 28px 32px 56px; min-width: 0; }
+.dash-head { margin-bottom: 28px; }
+.dash-head h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; text-transform: uppercase; }
+.dash-head h1 em { color: var(--laranja); font-style: normal; }
+.dash-head p { font-size: 14px; color: var(--texto-fraco); margin-top: 2px; }
+
+/* METRIC CARDS */
+.metrics-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 28px; }
+.metric-card { background: #fff; border: 1.5px solid var(--borda); border-radius: var(--rl); padding: 20px; transition: all .2s; }
+.metric-card:hover { border-color: var(--laranja); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.mc-icon { font-size: 28px; margin-bottom: 10px; }
+.mc-label { font-size: 11px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 6px; }
+.mc-val   { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 900; color: var(--preto); line-height: 1; }
+.mc-trend { font-size: 12px; margin-top: 6px; }
+.mc-trend.up   { color: var(--verde); }
+.mc-trend.warn { color: var(--ouro); }
+.mc-orange .mc-val { color: var(--laranja); }
+
+/* TABS */
+.tab-bar { display: flex; gap: 0; border-bottom: 2px solid var(--borda); margin-bottom: 22px; }
+.tab-btn { padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; background: none; color: var(--texto-fraco); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .2s; }
+.tab-btn:hover { color: var(--preto); }
+.tab-btn.active { color: var(--laranja); border-color: var(--laranja); }
+.admin-section { display: none; animation: fadeUp .2s ease; }
+.admin-section.active { display: block; }
+
+/* TABLE */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { background: var(--bg); padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .8px; border-bottom: 2px solid var(--borda); white-space: nowrap; }
+.data-table td { padding: 13px 14px; border-bottom: 1px solid var(--borda); font-size: 14px; vertical-align: middle; }
+.data-table tr:hover td { background: var(--laranja-lt); }
+.td-id { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--laranja); }
+.td-name { font-weight: 700; }
+.td-muted { color: var(--texto-fraco); font-size: 12px; }
+
+/* PRODUCTS ADMIN */
+.prod-admin-row { display: grid; grid-template-columns: 48px 1fr 100px 100px 110px 80px; align-items: center; gap: 14px; padding: 13px 14px; border-bottom: 1px solid var(--borda); transition: background .2s; font-size: 14px; }
+.prod-admin-row:hover { background: var(--laranja-lt); }
+.prod-admin-row.header { background: var(--bg); font-size: 11px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .8px; border-bottom: 2px solid var(--borda); }
+.pa-icon { font-size: 26px; text-align: center; }
+.pa-name strong { display: block; font-size: 14px; font-weight: 700; }
+.pa-name span   { font-size: 11px; color: var(--texto-fraco); }
+.pa-price { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; }
+.pa-actions { display: flex; gap: 6px; }
+.icon-btn { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--borda); background: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: all .2s; }
+.icon-btn:hover { background: var(--laranja); border-color: var(--laranja); }
+
+/* QUICK STATS TABLE */
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mini-table { width:100%; font-size:13px; border-collapse:collapse; }
+.mini-table th { padding:8px 12px; text-align:left; font-size:11px; font-weight:700; color:var(--texto-fraco); text-transform:uppercase; background:var(--bg); border-bottom:2px solid var(--borda); }
+.mini-table td { padding:11px 12px; border-bottom:1px solid var(--borda); }
+.mini-table tr:last-child td { border-bottom:none; }
+
+/* CAT BADGE */
+.cat-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; letter-spacing:.3px; }
+.cat-ec { background:#EFF6FF; color:#1D4ED8; }
+.cat-li { background:#F0FDF4; color:#166534; }
+.cat-em { background:#FEF3C7; color:#92400E; }
+.cat-ut { background:#FDF4FF; color:#6B21A8; }
+
+@media(max-width:1100px){ .metrics-row{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:900px) { .dash-wrap{grid-template-columns:1fr} .admin-sidebar{display:none} .row-2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div id="sharedNav"></div>
+
+<div class="dash-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="as-logo">Painel Admin</div>
+    <div class="as-group">
+      <div class="as-group-label">Principal</div>
+      <div class="as-item active" onclick="showSec('overview')"  id="asi-overview"><span class="as-icon">📊</span> Visão Geral</div>
+      <div class="as-item" onclick="showSec('orders')"    id="asi-orders"><span class="as-icon">📦</span> Pedidos <span class="as-count" id="ordersCount">0</span></div>
+      <div class="as-item" onclick="showSec('products')"  id="asi-products"><span class="as-icon">🛍️</span> Produtos</div>
+      <div class="as-item" onclick="showSec('clients')"   id="asi-clients"><span class="as-icon">👥</span> Clientes</div>
+    </div>
+    <div class="as-group">
+      <div class="as-group-label">Canais</div>
+      <div class="as-item" onclick="window.open('https://www.mercadolivre.com.br','_blank')"><span class="as-icon">🟡</span> Mercado Livre</div>
+      <div class="as-item" onclick="window.open('https://shopee.com.br','_blank')"><span class="as-icon">🟠</span> Shopee</div>
+    </div>
+    <div class="as-group">
+      <div class="as-group-label">Conta</div>
+      <div class="as-item" onclick="window.location.href='index.html'"><span class="as-icon">🛒</span> Ver Loja</div>
+      <div class="as-item" onclick="Auth.logout()" style="color:rgba(239,68,68,.7)"><span class="as-icon">🚪</span> Sair</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+
+    <!-- OVERVIEW -->
+    <div class="admin-section active" id="sec-overview">
+      <div class="dash-head">
+        <h1>Dashboard <em>Admin</em></h1>
+        <p id="dashWelcome">Bem-vindo ao painel de controle da Pratik.</p>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-card mc-orange">
+          <div class="mc-icon">📦</div>
+          <div class="mc-label">Total de Pedidos</div>
+          <div class="mc-val" id="mt-pedidos">0</div>
+          <div class="mc-trend up">↑ últimos 30 dias</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon">💰</div>
+          <div class="mc-label">Receita Total</div>
+          <div class="mc-val" id="mt-receita">R$0</div>
+          <div class="mc-trend up">↑ acumulado</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon">👥</div>
+          <div class="mc-label">Clientes</div>
+          <div class="mc-val" id="mt-clientes">0</div>
+          <div class="mc-trend warn">→ base ativa</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-icon">🛍️</div>
+          <div class="mc-label">Produtos Ativos</div>
+          <div class="mc-val" id="mt-produtos">0</div>
+          <div class="mc-trend up">↑ em catálogo</div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <!-- Pedidos recentes -->
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--borda);display:flex;justify-content:space-between;align-items:center">
+            <strong style="font-size:14px">Pedidos Recentes</strong>
+            <button class="btn btn-ghost btn-sm" onclick="showSec('orders')">Ver todos →</button>
+          </div>
+          <table class="mini-table" id="recentOrders"></table>
+        </div>
+        <!-- Top produtos -->
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--borda)">
+            <strong style="font-size:14px">Top Produtos</strong>
+          </div>
+          <table class="mini-table" id="topProd"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEDIDOS -->
+    <div class="admin-section" id="sec-orders">
+      <div class="dash-head"><h1>Gestão de <em>Pedidos</em></h1><p>Todos os pedidos recebidos.</p></div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="filterOrders('todos',this)">Todos</button>
+        <button class="tab-btn" onclick="filterOrders('processando',this)">Processando</button>
+        <button class="tab-btn" onclick="filterOrders('enviado',this)">Enviado</button>
+        <button class="tab-btn" onclick="filterOrders('entregue',this)">Entregue</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="data-table" id="ordersTable"></table>
+      </div>
+    </div>
+
+    <!-- PRODUTOS -->
+    <div class="admin-section" id="sec-products">
+      <div class="dash-head" style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><h1>Gestão de <em>Produtos</em></h1><p>Catálogo completo da distribuidora.</p></div>
+        <button class="btn btn-primary" onclick="showToast('Em breve: formulário de novo produto!')">+ Novo Produto</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="prod-admin-row header">
+          <div></div>
+          <div>Produto</div>
+          <div>Categoria</div>
+          <div>Preço</div>
+          <div>Avaliação</div>
+          <div>Ações</div>
+        </div>
+        <div id="productsList"></div>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="admin-section" id="sec-clients">
+      <div class="dash-head"><h1>Gestão de <em>Clientes</em></h1><p>Base de clientes cadastrados.</p></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="data-table" id="clientsTable"></table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const user = Auth.require('admin');
+if (!user) throw new Error('redirect');
+
+document.getElementById('dashWelcome').textContent = 'Bem-vindo, ' + user.name.split(' ')[0] + '. Aqui está o resumo da operação.';
+document.getElementById('ordersCount').textContent = ORDERS.length;
+
+// ── METRICS ──────────────────────────────────────────────────
+const totalReceita = ORDERS.reduce((a,o) => a+o.total, 0);
+const clientes = USERS.filter(u => u.role === 'client');
+document.getElementById('mt-pedidos').textContent  = ORDERS.length;
+document.getElementById('mt-receita').textContent  = formatBRL(totalReceita);
+document.getElementById('mt-clientes').textContent = clientes.length;
+document.getElementById('mt-produtos').textContent = PRODUCTS.length;
+
+// ── RECENT ORDERS ─────────────────────────────────────────────
+document.getElementById('recentOrders').innerHTML = `
+  <thead><tr><th>ID</th><th>Cliente</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody>${ORDERS.slice(0,4).map(o => {
+    const u = USERS.find(x=>x.id===o.userId);
+    return `<tr>
+      <td class="td-id">${o.id}</td>
+      <td>${u?.name||'—'}</td>
+      <td><strong>${formatBRL(o.total)}</strong></td>
+      <td>${statusBadge(o.status)}</td>
+    </tr>`;
+  }).join('')}</tbody>`;
+
+// ── TOP PRODUCTS ──────────────────────────────────────────────
+const topProds = [...PRODUCTS].sort((a,b)=>b.reviews-a.reviews).slice(0,5);
+document.getElementById('topProd').innerHTML = `
+  <thead><tr><th></th><th>Produto</th><th>Avaliações</th><th>Preço</th></tr></thead>
+  <tbody>${topProds.map(p=>`<tr>
+    <td style="font-size:22px;padding-left:16px">${p.icon}</td>
+    <td class="td-name">${p.name}</td>
+    <td style="color:var(--ouro)">★ ${p.stars} <span style="color:var(--texto-fraco);font-size:12px">(${p.reviews})</span></td>
+    <td>${formatBRL(p.price)}</td>
+  </tr>`).join('')}</tbody>`;
+
+// ── ORDERS TABLE ──────────────────────────────────────────────
+function renderOrdersTable(list) {
+  document.getElementById('ordersTable').innerHTML = `
+    <thead><tr><th>ID</th><th>Data</th><th>Cliente</th><th>Produtos</th><th>Total</th><th>Status</th><th>Ação</th></tr></thead>
+    <tbody>${list.map(o => {
+      const u = USERS.find(x=>x.id===o.userId);
+      return `<tr>
+        <td class="td-id">${o.id}</td>
+        <td class="td-muted">${formatDate(o.date)}</td>
+        <td class="td-name">${u?.name||'—'}<div class="td-muted">${u?.company||''}</div></td>
+        <td style="font-size:12px;color:var(--texto-fraco);max-width:160px">${o.items.map(i=>i.name).join(', ')}</td>
+        <td><strong>${formatBRL(o.total)}</strong></td>
+        <td>${statusBadge(o.status)}</td>
+        <td><button class="icon-btn" title="Ver detalhes" onclick="showToast('Detalhes do ${o.id}')">👁️</button></td>
+      </tr>`;
+    }).join('')}</tbody>`;
+}
+renderOrdersTable(ORDERS);
+
+function filterOrders(status, el) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const list = status==='todos' ? ORDERS : ORDERS.filter(o=>o.status===status);
+  renderOrdersTable(list);
+}
+
+// ── PRODUCTS LIST ─────────────────────────────────────────────
+const CATMAP = {ecommerce:'E-COMMERCE',limpeza:'LIMPEZA',embalagens:'EMBALAGENS',utilidades:'UTILIDADES'};
+const CATCLS  = {ecommerce:'cat-ec',limpeza:'cat-li',embalagens:'cat-em',utilidades:'cat-ut'};
+document.getElementById('productsList').innerHTML = PRODUCTS.map(p=>`
+  <div class="prod-admin-row">
+    <div class="pa-icon">${p.icon}</div>
+    <div class="pa-name"><strong>${p.name}</strong><span>${p.qty}</span></div>
+    <span class="cat-badge ${CATCLS[p.cat]||''}">${CATMAP[p.cat]||p.cat}</span>
+    <div class="pa-price">${formatBRL(p.price)}</div>
+    <div style="font-size:13px;color:var(--ouro)">★ ${p.stars} <span style="color:var(--texto-fraco)">(${p.reviews})</span></div>
+    <div class="pa-actions">
+      <button class="icon-btn" title="Editar"  onclick="showToast('Editando ${p.name}…')">✏️</button>
+      <button class="icon-btn" title="ML"       onclick="window.open('${p.ml}','_blank')">🟡</button>
+      <button class="icon-btn" title="Shopee"   onclick="window.open('${p.shopee}','_blank')">🟠</button>
+    </div>
+  </div>`).join('');
+
+// ── CLIENTS TABLE ─────────────────────────────────────────────
+document.getElementById('clientsTable').innerHTML = `
+  <thead><tr><th>#</th><th>Nome</th><th>Empresa</th><th>E-mail</th><th>Desde</th><th>Pedidos</th><th>Role</th></tr></thead>
+  <tbody>${USERS.map(u=>`<tr>
+    <td class="td-id">#${u.id}</td>
+    <td class="td-name">${u.name}</td>
+    <td class="td-muted">${u.company}</td>
+    <td class="td-muted">${u.email}</td>
+    <td class="td-muted">${formatDate(u.since)}</td>
+    <td><strong>${ORDERS.filter(o=>o.userId===u.id).length}</strong></td>
+    <td>${u.role==='admin'?'<span class="badge badge-hot">Admin</span>':'<span class="badge badge-new">Cliente</span>'}</td>
+  </tr>`).join('')}</tbody>`;
+
+// ── SECTION TOGGLE ────────────────────────────────────────────
+function showSec(name) {
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.as-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  document.getElementById('asi-'+name)?.classList.add('active');
+}
+
+injectNav('dash');
+</script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratik Distribuidora | Variedade e Preço de Distribuidor</title>
+<meta name="description" content="Distribuidora oficial no Mercado Livre e Shopee. Insumos para e-commerce, embalagens e limpeza industrial com estoque próprio em São Carlos – SP.">
+<meta name="keywords" content="distribuidora envelopes segurança, insumos ecommerce atacado, envelope lacre inviolável, atacado B2B São Carlos, Mercado Livre Platinum, Shopee indicado">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ══ HERO ══════════════════════════════════════════════════ */
+.hero { background: var(--preto); padding: 52px 0; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; top:0; right:0; width:40%; height:100%; background:linear-gradient(135deg,transparent,rgba(240,90,26,.08)); pointer-events:none; }
+.hero-inner { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center; position: relative; z-index: 1; }
+.hero-tag { display: inline-block; background: rgba(240,90,26,.15); color: var(--laranja); border: 1px solid rgba(240,90,26,.3); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; }
+.hero h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 54px; font-weight: 900; color: #fff; text-transform: uppercase; line-height: 1.0; margin-bottom: 16px; }
+.hero h1 em { color: var(--laranja); font-style: normal; display: block; }
+.hero p { color: rgba(255,255,255,.6); font-size: 15px; line-height: 1.7; margin-bottom: 28px; max-width: 480px; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.btn-wh { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.25); padding: 11px 24px; border-radius: var(--r); font-size: 14px; font-weight: 600; transition: all .2s; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.btn-wh:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.06); }
+.hero-stats { display: flex; gap: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); }
+.stat-n { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 900; color: #fff; line-height: 1; }
+.stat-l { font-size: 11px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
+
+/* Hero Platforms Panel */
+.hero-platforms { display: flex; flex-direction: column; gap: 10px; }
+.hero-badges { display: flex; gap: 8px; margin-bottom: 6px; }
+.hp-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.3); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px; }
+.hpc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; transition: all .25s; text-decoration: none; }
+.hpc-left { display: flex; align-items: center; gap: 12px; }
+.hpc-icon { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.hpc-ml .hpc-icon { background: rgba(255,210,0,.14); border: 1px solid rgba(255,210,0,.22); }
+.hpc-sh .hpc-icon { background: rgba(238,77,45,.14); border: 1px solid rgba(238,77,45,.22); }
+.hpc-shein .hpc-icon { background: rgba(255,100,180,.1); border: 1px solid rgba(255,100,180,.18); }
+.hpc-name { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.hpc-info { font-size: 11px; color: rgba(255,255,255,.38); }
+.hpc-cta { font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 7px; white-space: nowrap; transition: all .2s; }
+.hpc-ml .hpc-cta { background: rgba(255,210,0,.15); color: #FFD200; }
+.hpc-ml:hover { border-color: rgba(255,210,0,.3); background: rgba(255,210,0,.07); }
+.hpc-sh .hpc-cta { background: rgba(238,77,45,.15); color: #FF6B54; }
+.hpc-sh:hover { border-color: rgba(238,77,45,.3); background: rgba(238,77,45,.07); }
+.hpc-shein .hpc-cta { background: rgba(255,100,180,.12); color: rgba(255,150,200,.8); }
+.hpc-shein:hover { border-color: rgba(255,100,180,.25); background: rgba(255,100,180,.05); }
+
+/* ══ TRUST BAR ════════════════════════════════════════════ */
+.trust-bar { background: #fff; border-bottom: 2px solid var(--borda); }
+.trust-inner { display: grid; grid-template-columns: repeat(3,1fr); }
+.trust-item { display: flex; align-items: center; gap: 13px; padding: 18px 24px; border-right: 1px solid var(--borda); position: relative; transition: background .2s; }
+.trust-item:last-child { border-right: none; }
+.trust-item:hover { background: var(--laranja-lt); }
+.ti-icon { width: 42px; height: 42px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.ti-plat { background: linear-gradient(135deg,#EDE9FE,#C4B5FD); }
+.ti-shop { background: linear-gradient(135deg,#FEF3C7,#FDE68A); }
+.ti-est  { background: linear-gradient(135deg,#DCFCE7,#86EFAC); }
+.ti-text strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.ti-text span   { font-size: 12px; color: var(--texto-fraco); }
+.ti-ver { position: absolute; top: 12px; right: 14px; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.ti-v1 { background: #EDE9FE; color: #5B21B6; }
+.ti-v2 { background: #FEF3C7; color: #92400E; }
+.ti-v3 { background: #DCFCE7; color: #166534; }
+
+/* ══ PLATFORMS SECTION ════════════════════════════════════ */
+.platforms-section { background: #fff; padding: 44px 0; border-bottom: 2px solid var(--borda); }
+.plat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.plat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.plat-card { border-radius: 16px; padding: 30px 24px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; transition: all .28s; position: relative; text-decoration: none; }
+.plat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.plat-ml    { background: linear-gradient(145deg,#FFFBE6,#FFF3B0); border: 2px solid #FFD700; }
+.plat-sh    { background: linear-gradient(145deg,#FFF2F0,#FFCCC5); border: 2px solid #EE4D2D; }
+.plat-shein { background: linear-gradient(145deg,#FFF0F8,#FFD6EE); border: 2px solid #FF64B4; }
+.plat-badge { font-size: 10px; font-weight: 800; padding: 4px 12px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.plat-ml .plat-badge    { background: rgba(180,130,0,.12); color: #7A5A00; }
+.plat-sh .plat-badge    { background: rgba(238,77,45,.12); color: #9A2010; }
+.plat-shein .plat-badge { background: rgba(220,50,140,.12); color: #8A0040; }
+.plat-icon { font-size: 56px; line-height: 1; margin: 4px 0 10px; }
+.plat-name { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; text-transform: uppercase; color: var(--preto); letter-spacing: .5px; }
+.plat-sub  { font-size: 12px; color: var(--texto-fraco); margin-bottom: 10px; }
+.plat-btn  { display: inline-flex; align-items: center; gap: 6px; padding: 11px 24px; border-radius: 9px; font-size: 13px; font-weight: 700; transition: all .2s; margin-top: 4px; }
+.plat-ml .plat-btn    { background: #FFD700; color: #5A3E00; }
+.plat-sh .plat-btn    { background: #EE4D2D; color: #fff; }
+.plat-shein .plat-btn { background: #FF64B4; color: #fff; }
+.plat-card:hover .plat-btn { transform: scale(1.05); }
+
+/* ══ QUICK NAV ════════════════════════════════════════════ */
+.qnav { background: var(--preto); padding: 36px 0; }
+.qnav-label { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.35); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+.qnav-title { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 22px; }
+.qnav-title em { color: var(--laranja); font-style: normal; }
+.qnav-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.qnav-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 20px 16px; text-align: center; cursor: pointer; transition: all .25s; position: relative; overflow: hidden; }
+.qnav-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--laranja); transform:scaleX(0); transition:transform .3s; }
+.qnav-card:hover { background: rgba(255,255,255,.09); border-color: rgba(240,90,26,.35); transform: translateY(-3px); }
+.qnav-card:hover::after { transform: scaleX(1); }
+.qnav-emoji { font-size: 34px; display: block; margin-bottom: 8px; }
+.qnav-name  { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+.qnav-desc  { font-size: 11px; color: rgba(255,255,255,.38); margin-bottom: 8px; }
+.qnav-rec   { font-size: 10px; font-weight: 700; background: rgba(240,90,26,.2); color: var(--laranja); padding: 3px 8px; border-radius: 10px; display: inline-block; }
+
+/* ══ CALCULADORA ══════════════════════════════════════════ */
+.calc-section { background: #fff; padding: 44px 0; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+.calc-badge { display: inline-block; background: var(--laranja-lt); color: var(--laranja); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 13px; border-radius: 20px; margin-bottom: 14px; }
+.calc-title { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; text-transform: uppercase; line-height: 1.05; margin-bottom: 12px; }
+.calc-list  { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.calc-list-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--texto-fraco); }
+.calc-list-item span { font-size: 16px; }
+.calc-widget { background: var(--bg); border: 1.5px solid var(--borda); border-radius: var(--rl); padding: 26px; }
+.calc-widget h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+.calc-widget .hint { font-size: 12px; color: var(--texto-fraco); margin-bottom: 18px; }
+.calc-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.c-field label { font-size: 11px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .8px; display: block; margin-bottom: 5px; }
+.c-field input { width: 100%; border: 1.5px solid var(--borda); border-radius: 7px; padding: 9px 11px; font-size: 14px; color: var(--preto); background: #fff; outline: none; transition: border-color .2s; }
+.c-field input:focus { border-color: var(--laranja); }
+.calc-result { display: none; }
+.calc-result.show { display: block; animation: fadeUp .2s ease; }
+.calc-match { padding: 11px 13px; border-radius: 9px; border: 1.5px solid var(--borda); margin-bottom: 7px; display: flex; align-items: center; gap: 11px; cursor: pointer; transition: all .2s; background: #fff; }
+.calc-match.best { border-color: var(--laranja); background: var(--laranja-lt); }
+.calc-match:hover { border-color: var(--laranja); transform: translateX(3px); }
+.cm-icon { font-size: 22px; flex-shrink: 0; }
+.cm-info strong { font-size: 13px; font-weight: 700; display: block; margin-bottom: 2px; }
+.cm-info span   { font-size: 11px; color: var(--texto-fraco); }
+.cm-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.cm-meta span { font-size: 10px; color: var(--texto-fraco); background: var(--bg); border: 1px solid var(--borda); padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+.cm-badge { margin-left: auto; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 10px; white-space: nowrap; align-self: flex-start; }
+.cm-badge.ideal { background: var(--laranja); color: #fff; }
+.cm-badge.alt   { background: var(--bg); color: var(--texto-fraco); border: 1px solid var(--borda); }
+
+/* ══ PRODUTOS (vitrine comparador) ══════════════════════ */
+.cat-tabs { display: flex; gap: 7px; margin-bottom: 20px; flex-wrap: wrap; }
+.cat-tab  { background: #fff; border: 1.5px solid var(--borda); border-radius: 20px; padding: 7px 16px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .2s; color: var(--texto-fraco); }
+.cat-tab.active, .cat-tab:hover { background: var(--preto); border-color: var(--preto); color: #fff; }
+
+/* Comparador de preços por plataforma */
+.price-compare { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.pc-label { font-size: 10px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.pc-row { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 9px; border: 1.5px solid var(--borda); background: #fff; text-decoration: none; transition: all .22s; position: relative; }
+.pc-row.best { border-color: #22C55E; background: #F0FDF4; }
+.pc-row:hover { transform: translateX(3px); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.pc-row.best:hover { box-shadow: 0 2px 12px rgba(34,197,94,.2); }
+.pc-plat-icon { font-size: 15px; flex-shrink: 0; }
+.pc-plat-name { font-size: 11px; font-weight: 600; color: var(--texto-fraco); flex: 1; }
+.pc-row.best .pc-plat-name { color: #166534; }
+.pc-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #22C55E; color: #fff; letter-spacing: .5px; white-space: nowrap; flex-shrink: 0; }
+.pc-price { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; color: var(--preto); white-space: nowrap; }
+.pc-row.best .pc-price { color: #16A34A; }
+.pc-row:not(.best) .pc-price { color: var(--texto-fraco); text-decoration: line-through; font-size: 14px; }
+.pc-arrow { font-size: 13px; color: var(--texto-fraco); flex-shrink: 0; }
+.pc-row.best .pc-arrow { color: #16A34A; font-weight: 700; }
+.pc-savings { font-size: 10px; font-weight: 700; color: #16A34A; display: block; text-align: center; margin-top: 3px; }
+
+/* ══ REVIEWS ══════════════════════════════════════════════ */
+.rev-card { padding: 20px; }
+.rev-stars { color: var(--ouro); font-size: 14px; margin-bottom: 10px; }
+.rev-text  { font-size: 14px; line-height: 1.7; color: var(--preto); margin-bottom: 14px; }
+.rev-author { display: flex; align-items: center; gap: 10px; }
+.rev-av    { width: 36px; height: 36px; border-radius: 50%; background: var(--laranja-lt); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--laranja); flex-shrink: 0; }
+.rev-n  { font-size: 13px; font-weight: 700; }
+.rev-pl { font-size: 11px; color: var(--texto-fraco); }
+.rev-pl strong { color: var(--laranja); }
+
+/* ══ INSTITUCIONAL ════════════════════════════════════════ */
+.inst-section { background: var(--preto); padding: 52px 0; }
+.inst-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 52px; align-items: start; }
+.inst-tag { display: inline-block; background: rgba(240,90,26,.15); color: var(--laranja); border: 1px solid rgba(240,90,26,.3); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; }
+.inst-title { font-family: 'Barlow Condensed', sans-serif; font-size: 38px; font-weight: 900; color: #fff; text-transform: uppercase; line-height: 1.05; margin-bottom: 14px; }
+.inst-title em { color: var(--laranja); font-style: normal; }
+.inst-desc { font-size: 14px; color: rgba(255,255,255,.52); line-height: 1.75; margin-bottom: 28px; max-width: 420px; }
+.inst-seals { display: flex; gap: 22px; flex-wrap: wrap; }
+.inst-seal { display: flex; align-items: center; gap: 10px; }
+.inst-seal .seal-icon { font-size: 24px; }
+.inst-seal strong { display: block; font-size: 12px; font-weight: 700; color: #fff; }
+.inst-seal small { display: block; font-size: 11px; color: rgba(255,255,255,.38); }
+.inst-b2b { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 28px; }
+.inst-b2b-tag { display: inline-block; background: rgba(22,163,74,.15); color: #4ADE80; border: 1px solid rgba(22,163,74,.28); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+.inst-b2b h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 10px; line-height: 1.2; }
+.inst-b2b p { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.7; margin-bottom: 16px; }
+.inst-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 22px; }
+.inst-list li { font-size: 13px; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 8px; }
+.inst-list li::before { content: '✓'; color: #4ADE80; font-weight: 700; flex-shrink: 0; }
+
+/* ══ FOOTER ═══════════════════════════════════════════════ */
+footer { background: var(--preto); color: rgba(255,255,255,.55); border-top: 1px solid rgba(255,255,255,.07); }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding: 40px 0; }
+.foot-logo  { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 10px; }
+.foot-logo em { color: var(--laranja); font-style: normal; }
+.foot-desc { font-size: 13px; line-height: 1.7; max-width: 220px; }
+.foot-col h4 { color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.foot-col a  { display: block; font-size: 13px; margin-bottom: 8px; cursor: pointer; transition: color .2s; }
+.foot-col a:hover { color: var(--laranja); }
+.social-links { display: flex; gap: 8px; margin-top: 14px; }
+.soc { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; transition: all .2s; }
+.soc:hover { background: var(--laranja); border-color: var(--laranja); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.07); padding: 16px 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.f-badges { display: flex; gap: 8px; }
+.f-badge { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 6px; padding: 4px 10px; font-size: 11px; }
+
+@media(max-width:1024px){
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-platforms { display: none; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .trust-inner { grid-template-columns: 1fr; }
+  .trust-item { border-right: none; border-bottom: 1px solid var(--borda); }
+  .trust-item:last-child { border-bottom: none; }
+  .qnav-grid { grid-template-columns: repeat(2,1fr); }
+  .plat-grid { grid-template-columns: 1fr; }
+  .inst-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:768px){ .hero h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  🏆 Vendedor <strong>Platinum</strong> no Mercado Livre
+  <span class="sep">|</span>
+  ⭐ Indicado Shopee
+  <span class="sep">|</span>
+  📦 Estoque Próprio em São Carlos – SP
+  <span class="sep">|</span>
+  🚚 Frete grátis acima de R$ 150
+</div>
+
+<div id="sharedNav"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">🚀 Distribuidora Oficial · B2B · Atacado</div>
+        <h1>Sempre o menor preço entre as <em>plataformas</em></h1>
+        <p>Comparamos nossos anúncios no Mercado Livre e Shopee para você comprar no mais barato. Insumos para e-commerce, embalagens e limpeza industrial.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver Catálogo →</button>
+          <button class="btn-wh" onclick="openWaPopup()">💬 Atacado B2B</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n">7,4K</div><div class="stat-l">Avaliações</div></div>
+          <div><div class="stat-n">4.9★</div><div class="stat-l">Nota Média</div></div>
+          <div><div class="stat-n">98%</div><div class="stat-l">Satisfação</div></div>
+        </div>
+      </div>
+      <div class="hero-platforms">
+        <div class="hero-badges">
+          <span class="badge badge-plat">🏆 Platinum ML</span>
+          <span class="badge badge-shop">⭐ Indicado Shopee</span>
+        </div>
+        <div class="hp-label">Nossas Lojas Oficiais</div>
+        <a href="https://lista.mercadolivre.com.br/_CustId_270921869" target="_blank" rel="noopener" class="hpc hpc-ml">
+          <div class="hpc-left">
+            <div class="hpc-icon">🟡</div>
+            <div>
+              <div class="hpc-name">Mercado Livre</div>
+              <div class="hpc-info">Platinum · 4.9★ · +7.400 avaliações</div>
+            </div>
+          </div>
+          <span class="hpc-cta">Visitar →</span>
+        </a>
+        <a href="https://shopee.com.br/pratikdist" target="_blank" rel="noopener" class="hpc hpc-sh">
+          <div class="hpc-left">
+            <div class="hpc-icon">🛍️</div>
+            <div>
+              <div class="hpc-name">Shopee</div>
+              <div class="hpc-info">Indicado · 4.9★ · +3.000 avaliações</div>
+            </div>
+          </div>
+          <span class="hpc-cta">Visitar →</span>
+        </a>
+        <a href="https://br.shein.com/store/home?store_code=8927176978" target="_blank" rel="noopener" class="hpc hpc-shein">
+          <div class="hpc-left">
+            <div class="hpc-icon">👗</div>
+            <div>
+              <div class="hpc-name">Shein</div>
+              <div class="hpc-info">Marketplace global · Loja oficial</div>
+            </div>
+          </div>
+          <span class="hpc-cta">Visitar →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <div class="ti-icon ti-plat">🏆</div>
+        <div class="ti-text"><strong>Vendedor Platinum — Mercado Livre</strong><span>Melhor reputação · Envio rápido · 5+ anos ativo</span></div>
+        <span class="ti-ver ti-v1">Verificado</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti-icon ti-shop">⭐</div>
+        <div class="ti-text"><strong>Vendedor Indicado — Shopee</strong><span>+7.400 vendas · Nota 4.9/5.0</span></div>
+        <span class="ti-ver ti-v2">Oficial</span>
+      </div>
+      <div class="trust-item">
+        <div class="ti-icon ti-est">🏗️</div>
+        <div class="ti-text"><strong>Estoque Próprio — São Carlos, SP</strong><span>Pronta entrega · Retirada disponível · Atacado B2B</span></div>
+        <span class="ti-ver ti-v3">Próprio</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLATAFORMAS -->
+<div class="platforms-section">
+  <div class="container">
+    <div class="plat-header">
+      <div class="section-title">Compre nas nossas <em>lojas oficiais</em></div>
+      <span class="text-muted" style="font-size:13px">Selecione a plataforma de sua preferência</span>
+    </div>
+    <div class="plat-grid">
+      <a href="https://lista.mercadolivre.com.br/_CustId_270921869" target="_blank" rel="noopener" class="plat-card plat-ml">
+        <div class="plat-badge">🏆 Platinum</div>
+        <div class="plat-icon">🛒</div>
+        <div class="plat-name">Mercado Livre</div>
+        <div class="plat-sub">4.9★ · +7.400 avaliações · Frete Grátis selecionados</div>
+        <div class="plat-btn">Visitar Loja Oficial →</div>
+      </a>
+      <a href="https://shopee.com.br/pratikdist" target="_blank" rel="noopener" class="plat-card plat-sh">
+        <div class="plat-badge">⭐ Indicado Shopee</div>
+        <div class="plat-icon">🛍️</div>
+        <div class="plat-name">Shopee</div>
+        <div class="plat-sub">4.9★ · +3.000 avaliações · Frete Grátis</div>
+        <div class="plat-btn">Visitar Loja Oficial →</div>
+      </a>
+      <a href="https://br.shein.com/store/home?store_code=8927176978" target="_blank" rel="noopener" class="plat-card plat-shein">
+        <div class="plat-badge">✦ Loja Oficial</div>
+        <div class="plat-icon">👗</div>
+        <div class="plat-name">Shein</div>
+        <div class="plat-sub">Marketplace global · Pratik Distribuidora</div>
+        <div class="plat-btn">Visitar Loja Oficial →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK NAV -->
+<div class="qnav">
+  <div class="container">
+    <div class="qnav-label">Categorias em Destaque</div>
+    <div class="qnav-title">O que você está <em>procurando?</em></div>
+    <div class="qnav-grid">
+      <div class="qnav-card" onclick="filterCat('ecommerce')"><span class="qnav-emoji">👗</span><div class="qnav-name">Roupas</div><div class="qnav-desc">Envelopes flexíveis e resistentes</div><span class="qnav-rec">Env. 20×28 · 30×42</span></div>
+      <div class="qnav-card" onclick="filterCat('ecommerce')"><span class="qnav-emoji">📱</span><div class="qnav-name">Eletrônicos</div><div class="qnav-desc">Lacre + opacidade total</div><span class="qnav-rec">Env. 15×20 · 20×28</span></div>
+      <div class="qnav-card" onclick="filterCat('ecommerce')"><span class="qnav-emoji">📄</span><div class="qnav-name">Documentos</div><div class="qnav-desc">Privacidade garantida</div><span class="qnav-rec">Env. 15×20</span></div>
+      <div class="qnav-card" onclick="filterCat('limpeza')"><span class="qnav-emoji">🧴</span><div class="qnav-name">Limpeza Industrial</div><div class="qnav-desc">Galões para uso comercial</div><span class="qnav-rec">Galões 5L</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULADORA -->
+<div class="calc-section">
+  <div class="container">
+    <div class="calc-grid">
+      <div>
+        <span class="calc-badge">🎯 Ferramenta Exclusiva</span>
+        <div class="calc-title">Qual envelope<br>serve no seu produto?</div>
+        <p style="font-size:14px;color:var(--texto-fraco);line-height:1.7">Informe as medidas do que você vai enviar. A calculadora encontra o envelope certo, mostra o peso do pacote e os tamanhos disponíveis.</p>
+        <div class="calc-list">
+          <div class="calc-list-item"><span>📐</span> 11 tamanhos — de 15×20cm até 50×60cm</div>
+          <div class="calc-list-item"><span>⚖️</span> Peso por lote para calcular frete</div>
+          <div class="calc-list-item"><span>🛡️</span> COEX 0,035mm — lacre inviolável e 100% opaco</div>
+          <div class="calc-list-item"><span>📦</span> Disponível em 100, 250, 500 e 1000 unidades</div>
+        </div>
+      </div>
+      <div class="calc-widget">
+        <h3>📐 Calculadora de Envelope</h3>
+        <p class="hint">Informe as dimensões do produto (em cm)</p>
+        <div class="calc-inputs">
+          <div class="c-field"><label>Largura</label><input type="number" id="cW" placeholder="Ex: 12" min="1"></div>
+          <div class="c-field"><label>Comprimento</label><input type="number" id="cL" placeholder="Ex: 18" min="1"></div>
+          <div class="c-field"><label>Altura</label><input type="number" id="cH" placeholder="Ex: 2" min="0"></div>
+        </div>
+        <button class="btn btn-dark btn-full" onclick="calcEnvelope()" style="margin-bottom:14px">🔍 Encontrar Envelope Ideal</button>
+        <div class="calc-result" id="calcResult"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<div class="section" id="produtos">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">Nosso <em>Catálogo</em></div>
+      <span class="text-muted" style="font-size:13px" id="prodCount"></span>
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <div class="cat-tab active" onclick="filterCat('todos',this)">Todos</div>
+      <div class="cat-tab" onclick="filterCat('ecommerce',this)">📦 Insumos E-commerce</div>
+      <div class="cat-tab" onclick="filterCat('limpeza',this)">🧴 Limpeza & Higiene</div>
+      <div class="cat-tab" onclick="filterCat('embalagens',this)">🗃️ Embalagens</div>
+      <div class="cat-tab" onclick="filterCat('utilidades',this)">🔧 Utilidades</div>
+    </div>
+    <div class="grid-4" id="productsGrid"></div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section-white">
+  <div class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">O que dizem nossos <em>clientes</em></div>
+        <span class="text-muted" style="font-size:13px">4.9 ★ · +7.400 avaliações</span>
+      </div>
+      <div class="grid-3">
+        <div class="card rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Envelopes perfeitos para minha loja. Lacre resistente, 100% opacos como prometido. Comprei 1000 e vou renovar!"</p><div class="rev-author"><div class="rev-av">FC</div><div><div class="rev-n">Felipe C.</div><div class="rev-pl">via <strong>Mercado Livre</strong></div></div></div></div>
+        <div class="card rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Atendimento no atacado nota 10. Negociei direto, recebi rápido. Tripla camada é perceptível na qualidade."</p><div class="rev-author"><div class="rev-av">GS</div><div><div class="rev-n">Guilherme S.</div><div class="rev-pl">via <strong>WhatsApp B2B</strong></div></div></div></div>
+        <div class="card rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Produto chegou super bem embalado e no prazo. Com certeza a melhor distribuidora de envelopes que encontrei."</p><div class="rev-author"><div class="rev-av">MR</div><div><div class="rev-n">Mariana R.</div><div class="rev-pl">via <strong>Shopee</strong></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTITUCIONAL -->
+<div class="inst-section">
+  <div class="container">
+    <div class="inst-grid">
+      <div>
+        <div class="inst-tag">Quem Somos</div>
+        <div class="inst-title">Distribuidores Oficiais<br>nas <em>maiores plataformas</em></div>
+        <p class="inst-desc">A Pratik é uma distribuidora com estoque próprio em São Carlos – SP, especializada em insumos para e-commerce, embalagens e produtos de limpeza industrial. Atuamos como representantes comerciais com presença ativa no Mercado Livre e Shopee, garantindo variedade, qualidade e preço de distribuidor para o cliente final.</p>
+        <div class="inst-seals">
+          <div class="inst-seal"><span class="seal-icon">🏆</span><div><strong>Platinum</strong><small>Mercado Livre</small></div></div>
+          <div class="inst-seal"><span class="seal-icon">⭐</span><div><strong>Indicado</strong><small>Shopee</small></div></div>
+          <div class="inst-seal"><span class="seal-icon">🏗️</span><div><strong>Estoque Próprio</strong><small>São Carlos – SP</small></div></div>
+        </div>
+      </div>
+      <div class="inst-b2b">
+        <div class="inst-b2b-tag">Para Empresas</div>
+        <h3>Atacado e Grandes Volumes</h3>
+        <p>Negociamos diretamente para compras de paletes, kits personalizados e contratos recorrentes. Fale com nosso time comercial.</p>
+        <ul class="inst-list">
+          <li>Preços de distribuidor</li>
+          <li>Nota fiscal garantida</li>
+          <li>Retirada disponível em São Carlos</li>
+          <li>Entrega para todo o Brasil</li>
+        </ul>
+        <button class="btn btn-green btn-lg btn-full" onclick="openWaPopup()">💬 Falar com Comercial</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="foot-logo">PRATIK <em>Distribuidora</em></div>
+        <p class="foot-desc">Pratik Importação, Exportação e Distribuição de Utilidades. São Carlos – SP.</p>
+        <div class="social-links">
+          <div class="soc" onclick="openWaPopup()">💬</div>
+          <div class="soc">📸</div>
+          <div class="soc" onclick="window.open('https://shopee.com.br/pratikdist','_blank')">🛍️</div>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Catálogo</h4><a onclick="filterCat('ecommerce')">Insumos E-commerce</a><a onclick="filterCat('limpeza')">Limpeza & Higiene</a><a onclick="filterCat('embalagens')">Embalagens</a><a onclick="filterCat('utilidades')">Utilidades</a></div>
+      <div class="foot-col"><h4>Empresa</h4><a>Sobre a Pratik</a><a>Diferenciais</a><a onclick="openWaPopup()">Atacado / B2B</a></div>
+      <div class="foot-col"><h4>Ajuda</h4><a href="cliente.html">Minha Conta</a><a onclick="openWaPopup()">Fale Conosco</a><a href="login.html">Entrar</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pratik Distribuidora · CNPJ xx.xxx.xxx/0001-xx · São Carlos – SP</span>
+      <div class="f-badges"><span class="f-badge">🏆 Platinum ML</span><span class="f-badge">⭐ Indicado Shopee</span><span class="f-badge">🔒 Compra Segura</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-wrap">
+  <div class="wa-popup" id="waPopup">
+    <button class="wa-x" onclick="closeWaPopup()">✕</button>
+    <h4>💬 Atacado & Grandes Volumes</h4>
+    <input type="text" id="waEmp" placeholder="Nome da sua empresa">
+    <select id="waProd">
+      <option value="">Selecione o produto ou demanda...</option>
+      <option>Envelope Segurança 15×20cm</option>
+      <option>Envelope Segurança 20×28cm</option>
+      <option>Saco E-commerce 30×42cm</option>
+      <option>Kit 1000 Envelopes Mix</option>
+      <option>Linha de Limpeza (galões)</option>
+      <option>Compra de palete</option>
+      <option>Outro produto</option>
+    </select>
+    <button class="btn btn-green btn-full" onclick="sendWa()">💬 Enviar no WhatsApp</button>
+  </div>
+  <div class="wa-float" onclick="toggleWaPopup()">💬<span class="wa-pulse"></span></div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+// Dados reais da planilha Pratik — Envelopes de Segurança COEX 0,035mm
+const ENV_SIZES = [
+  { name:'Envelope 15×20cm', code:'LCQ 15X20', w:15, l:20, icon:'📦',
+    ideal:'Documentos, bijuterias, acessórios pequenos, cartões',
+    qtys:[100,250,500,1000],
+    kg100: 0.230 },
+  { name:'Envelope 20×25cm', code:'LCQ 25X20', w:20, l:25, icon:'📦',
+    ideal:'Peças pequenas de roupa, calçados infantis, eletrônicos',
+    qtys:[100,250,500,1000],
+    kg100: 0.374 },
+  { name:'Envelope 20×30cm', code:'LCQ 20X30', w:20, l:30, icon:'📬',
+    ideal:'Camisetas infantis, roupas dobradas, livros finos',
+    qtys:[100,250,500,1000],
+    kg100: 0.404 },
+  { name:'Envelope 26×36cm', code:'LCQ 26X36', w:26, l:36, icon:'📬',
+    ideal:'Camisetas adulto, tênis infantil, livros, revistas',
+    qtys:[100,250,500,1000],
+    kg100: 0.669 },
+  { name:'Envelope 30×40cm', code:'LCQ 30X40', w:30, l:40, icon:'📬',
+    ideal:'Calças, calçados adulto, kits de produtos',
+    qtys:[100,250,500,1000],
+    kg100: 0.784 },
+  { name:'Envelope 32×40cm', code:'LCQ 32X40', w:32, l:40, icon:'📬',
+    ideal:'Calças largas, conjuntos esportivos, produtos de beleza',
+    qtys:[100,250,500,1000],
+    kg100: 0.901 },
+  { name:'Envelope 40×40cm', code:'LCQ 40X40', w:40, l:40, icon:'🛍️',
+    ideal:'Peças grandes, conjuntos, eletrônicos médios',
+    qtys:[100,250,500,1000],
+    kg100: 1.123 },
+  { name:'Envelope 50×40cm', code:'LCQ 50X40', w:50, l:40, icon:'🛍️',
+    ideal:'Casacos, jaquetas, calçados grandes, kits volumosos',
+    qtys:[100,250,500,1000],
+    kg100: 1.346 },
+  { name:'Envelope 60×40cm', code:'LCQ 60X40', w:60, l:40, icon:'🛍️',
+    ideal:'Produtos largos, blusões, eletrônicos, conjuntos grandes',
+    qtys:[100,250,500,1000],
+    kg100: 1.700 },
+  { name:'Envelope 40×60cm', code:'LCQ 40X60', w:40, l:60, icon:'🛍️',
+    ideal:'Peças longas, roupas de cama finas, cortinas, saídas de praia',
+    qtys:[100,250,500,1000],
+    kg100: 1.387 },
+  { name:'Envelope 50×60cm', code:'LCQ 50X60', w:50, l:60, icon:'🛍️',
+    ideal:'Volumes grandes, colchas, múltiplas peças, roupas de cama',
+    qtys:[100,1000],
+    kg100: 4.134 },
+];
+
+const PLAT_ICON = { ml: '🟡', shopee: '🛍️', shein: '🩷' };
+
+function renderProducts(cat) {
+  const list = cat === 'todos' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  document.getElementById('prodCount').textContent = list.length + ' produto(s)';
+
+  const CATMAP = {ecommerce:'INSUMOS E-COMMERCE',limpeza:'LIMPEZA & HIGIENE',embalagens:'EMBALAGENS',utilidades:'UTILIDADES'};
+  const BADGEHTML = {hot:'<span class="prod-badge badge-hot">🔥 TOP</span>',sale:'<span class="prod-badge badge-sale">% OFERTA</span>',new:'<span class="prod-badge badge-new">✦ NOVO</span>'};
+
+  document.getElementById('productsGrid').innerHTML = list.map(p => {
+    const specsHtml = (p.specs||[]).length
+      ? `<div class="prod-specs">${p.specs.map(s=>`<span class="spec-tag">${s}</span>`).join('')}</div>`
+      : '';
+    const volRows = p.vol.map((v,i)=>
+      `<div class="pt-row${i===p.vol.length-1?' best':''}">
+        <span class="text-muted">${v.qty}</span>
+        <span class="pt-price">${formatBRL(v.unit)}/un</span>
+      </div>`).join('');
+
+    const platforms = p.platforms || [];
+    const cheapest = platforms.reduce((a, b) => a.price <= b.price ? a : b, platforms[0]);
+    const maxPrice  = Math.max(...platforms.map(pl => pl.price));
+    const savings   = cheapest ? (maxPrice - cheapest.price).toFixed(2).replace('.', ',') : null;
+
+    const compareHtml = platforms.map(pl => {
+      const isBest = pl.price === cheapest?.price;
+      return `
+      <a class="pc-row${isBest ? ' best' : ''}" href="${pl.url}" target="_blank" rel="noopener">
+        <span class="pc-plat-icon">${PLAT_ICON[pl.id] || '🏪'}</span>
+        <span class="pc-plat-name">${pl.name}</span>
+        ${isBest ? '<span class="pc-badge">Menor Preço</span>' : ''}
+        <span class="pc-price">${formatBRL(pl.price)}</span>
+        <span class="pc-arrow">${isBest ? '→' : ''}</span>
+      </a>`;
+    }).join('');
+
+    const savingsHtml = (savings && parseFloat(savings.replace(',','.')) > 0)
+      ? `<span class="pc-savings">💚 Economize R$ ${savings} comprando aqui</span>`
+      : '';
+
+    return `
+    <div class="card card-hover prod-card">
+      ${p.badge ? (BADGEHTML[p.badge]||'') : ''}
+      <div class="prod-img">${p.icon}${specsHtml}</div>
+      <div class="prod-info">
+        <div class="prod-cat">${CATMAP[p.cat]||p.cat}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-stars">${'★'.repeat(Math.floor(p.stars))} <span>(${p.reviews})</span></div>
+        <div class="prod-qty">📦 ${p.qty}</div>
+        <div class="pt-toggle" onclick="togglePT('pt${p.id}','arr${p.id}')">
+          📊 Preços por volume <span id="arr${p.id}">▼</span>
+        </div>
+        <div class="pt-table" id="pt${p.id}">${volRows}</div>
+        <div class="price-compare">
+          <div class="pc-label">Comparar plataformas</div>
+          ${compareHtml}
+          ${savingsHtml}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togglePT(id, aid) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  document.getElementById(aid).textContent = el.classList.contains('open') ? '▲' : '▼';
+}
+
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderProducts(cat);
+  document.getElementById('produtos').scrollIntoView({behavior:'smooth'});
+}
+
+function calcEnvelope() {
+  const w = parseFloat(document.getElementById('cW').value) || 0;
+  const l = parseFloat(document.getElementById('cL').value) || 0;
+  const h = parseFloat(document.getElementById('cH').value) || 0;
+  const el = document.getElementById('calcResult');
+
+  if (!w || !l) {
+    el.className = 'calc-result show';
+    el.innerHTML = '<p style="color:#EF4444;font-size:13px">⚠️ Preencha largura e comprimento.</p>';
+    return;
+  }
+
+  const margin = 3; // folga de 3cm para fechamento
+  const needW = w + margin, needL = l + margin;
+
+  // Aceita qualquer orientação do produto dentro do envelope
+  const matches = ENV_SIZES.filter(e => {
+    const fits  = e.w >= needW && e.l >= needL;
+    const fitsR = e.l >= needW && e.w >= needL; // produto rotacionado
+    return fits || fitsR;
+  }).sort((a,b) => (a.w * a.l) - (b.w * b.l));
+
+  // Aviso de altura/espessura
+  const heightWarning = h > 3
+    ? `<p style="font-size:11px;color:#D97706;background:#FEF3C7;border-radius:7px;padding:8px 10px;margin-bottom:10px">⚠️ Produto com <strong>${h}cm de altura</strong> pode precisar de uma caixa. Envelopes comportam até ~3cm de espessura.</p>`
+    : '';
+
+  if (!matches.length) {
+    el.className = 'calc-result show';
+    el.innerHTML = heightWarning + `<p style="color:var(--texto-fraco);font-size:13px;background:var(--bg);padding:10px;border-radius:8px">📦 Produto fora dos tamanhos padrão. <span onclick="openWaPopup()" style="color:var(--laranja);cursor:pointer;font-weight:700">Fale conosco para uma solução personalizada →</span></p>`;
+    return;
+  }
+
+  el.className = 'calc-result show';
+  el.innerHTML = heightWarning
+    + `<p style="font-size:12px;color:var(--texto-fraco);margin-bottom:10px">✅ <strong>${matches.length} tamanho(s)</strong> compatível(is) com ${w}×${l}${h?'×'+h:''}cm:</p>`
+    + matches.map((e, i) => {
+        const qtysLabel = e.qtys.join(' · ') + ' un.';
+        const pesoLabel = e.kg100 ? `${e.kg100.toString().replace('.',',')} kg/100un` : '';
+        return `
+        <div class="calc-match${i===0?' best':''}" onclick="filterCat('ecommerce')">
+          <span class="cm-icon">${e.icon}</span>
+          <div class="cm-info">
+            <strong>${e.name}</strong>
+            <span>${e.ideal}</span>
+            <div class="cm-meta">
+              <span>📋 ${e.code}</span>
+              ${pesoLabel ? `<span>⚖️ ${pesoLabel}</span>` : ''}
+              <span>📦 ${qtysLabel}</span>
+            </div>
+          </div>
+          <span class="cm-badge ${i===0?'ideal':'alt'}">${i===0?'✓ Ideal':'Alternativa'}</span>
+        </div>`;
+      }).join('');
+}
+
+let waOpen = false;
+function toggleWaPopup(){ waOpen = !waOpen; document.getElementById('waPopup').classList.toggle('show', waOpen); }
+function openWaPopup()  { waOpen = true;  document.getElementById('waPopup').classList.add('show'); }
+function closeWaPopup() { waOpen = false; document.getElementById('waPopup').classList.remove('show'); }
+function sendWa() {
+  const emp = document.getElementById('waEmp').value.trim() || 'minha empresa';
+  const prod = document.getElementById('waProd').value || 'produtos em geral';
+  window.open(`https://wa.me/5511900000000?text=${encodeURIComponent(`Olá, sou da empresa ${emp} e gostaria de um orçamento para grandes volumes de ${prod}`)}`, '_blank');
+  closeWaPopup();
+}
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('sharedNav');
+  if (nav) nav.style.boxShadow = window.scrollY > 60 ? '0 4px 24px rgba(0,0,0,.35)' : '';
+});
+
+injectNav('loja');
+renderProducts('todos');
+</script>
+</body>
+</html>

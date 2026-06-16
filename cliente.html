@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Conta | Pratik Distribuidora</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 32px 0 56px; align-items: start; }
+
+/* SIDEBAR */
+.sidebar { position: sticky; top: 76px; }
+.sidebar-user { background: var(--preto); border-radius: var(--rl); padding: 22px; margin-bottom: 12px; text-align: center; }
+.su-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg,var(--laranja),var(--laranja-dk)); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #fff; margin: 0 auto 12px; }
+.su-name  { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.su-email { font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 10px; }
+.su-company { font-size: 11px; background: rgba(240,90,26,.15); color: var(--laranja); border-radius: 6px; padding: 3px 10px; display: inline-block; }
+.sidebar-menu { background: #fff; border-radius: var(--rl); border: 1.5px solid var(--borda); overflow: hidden; }
+.menu-item { display: flex; align-items: center; gap: 10px; padding: 13px 18px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; border-bottom: 1px solid var(--borda); color: var(--texto-fraco); }
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: var(--laranja-lt); color: var(--laranja); }
+.menu-item.active { background: var(--laranja-lt); color: var(--laranja); font-weight: 700; border-left: 3px solid var(--laranja); }
+.menu-icon { font-size: 16px; width: 20px; text-align: center; }
+
+/* MAIN CONTENT */
+.main-content { min-width: 0; }
+.tab-section { display: none; animation: fadeUp .2s ease; }
+.tab-section.active { display: block; }
+
+/* HEADER DO PAINEL */
+.content-head { margin-bottom: 24px; }
+.content-head h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
+.content-head p { font-size: 14px; color: var(--texto-fraco); }
+
+/* STAT CARDS */
+.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 26px; }
+.stat-card { background: #fff; border: 1.5px solid var(--borda); border-radius: var(--rl); padding: 20px; }
+.sc-label { font-size: 12px; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 8px; }
+.sc-val   { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; color: var(--preto); line-height: 1; margin-bottom: 4px; }
+.sc-sub   { font-size: 12px; color: var(--texto-fraco); }
+.sc-orange .sc-val { color: var(--laranja); }
+
+/* ORDERS TABLE */
+.orders-table { width: 100%; border-collapse: collapse; }
+.orders-table th { background: var(--bg); padding: 11px 14px; text-align: left; font-size: 11px; font-weight: 700; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .8px; border-bottom: 2px solid var(--borda); }
+.orders-table td { padding: 14px; border-bottom: 1px solid var(--borda); font-size: 14px; vertical-align: middle; }
+.orders-table tr:hover td { background: var(--bg); }
+.order-id { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; color: var(--laranja); }
+
+/* PROFILE FORM */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+/* QUICK BUY */
+.quick-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+.quick-item { border: 1.5px solid var(--borda); border-radius: var(--rl); padding: 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all .2s; background: #fff; }
+.quick-item:hover { border-color: var(--laranja); transform: translateX(3px); }
+.qi-icon { font-size: 28px; flex-shrink: 0; }
+.qi-info strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.qi-info span   { font-size: 12px; color: var(--texto-fraco); }
+.qi-price { margin-left: auto; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: var(--laranja); flex-shrink: 0; }
+
+@media(max-width:900px){ .page-wrap{grid-template-columns:1fr} .sidebar{position:static} .stats-row{grid-template-columns:repeat(2,1fr)} .profile-grid{grid-template-columns:1fr} }
+@media(max-width:480px){ .quick-grid{grid-template-columns:1fr} .stats-row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div id="sharedNav"></div>
+
+<div class="container">
+  <div class="page-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="su-avatar" id="suAvatar">?</div>
+        <div class="su-name"    id="suName">—</div>
+        <div class="su-email"   id="suEmail">—</div>
+        <div class="su-company" id="suComp">—</div>
+      </div>
+      <div class="sidebar-menu">
+        <div class="menu-item active" onclick="showTab('overview')" id="m-overview"><span class="menu-icon">🏠</span> Visão Geral</div>
+        <div class="menu-item" onclick="showTab('orders')"   id="m-orders"><span class="menu-icon">📦</span> Meus Pedidos</div>
+        <div class="menu-item" onclick="showTab('quickbuy')" id="m-quickbuy"><span class="menu-icon">🛍️</span> Compra Rápida</div>
+        <div class="menu-item" onclick="showTab('profile')"  id="m-profile"><span class="menu-icon">👤</span> Meus Dados</div>
+        <div class="menu-item" onclick="Auth.logout()" style="color:#EF4444"><span class="menu-icon">🚪</span> Sair</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- OVERVIEW -->
+      <section class="tab-section active" id="sec-overview">
+        <div class="content-head">
+          <h1>Olá, <em id="firstName" style="color:var(--laranja);font-style:normal">—</em>!</h1>
+          <p>Aqui está um resumo da sua conta.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card sc-orange">
+            <div class="sc-label">Total de Pedidos</div>
+            <div class="sc-val" id="sc-total">0</div>
+            <div class="sc-sub">pedidos realizados</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Valor Gasto</div>
+            <div class="sc-val" id="sc-gasto">R$ 0</div>
+            <div class="sc-sub">total acumulado</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-label">Último Pedido</div>
+            <div class="sc-val" id="sc-ultimo" style="font-size:18px;padding-top:6px">—</div>
+            <div class="sc-sub" id="sc-status-last">—</div>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:18px 20px;border-bottom:1px solid var(--borda);display:flex;justify-content:space-between;align-items:center">
+            <strong>Pedidos Recentes</strong>
+            <button class="btn btn-ghost btn-sm" onclick="showTab('orders')">Ver todos →</button>
+          </div>
+          <table class="orders-table" id="overviewOrders"></table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="tab-section" id="sec-orders">
+        <div class="content-head"><h1>Meus <em style="color:var(--laranja);font-style:normal">Pedidos</em></h1><p>Todos os seus pedidos na Pratik Distribuidora.</p></div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <table class="orders-table" id="allOrders"></table>
+        </div>
+      </section>
+
+      <!-- QUICK BUY -->
+      <section class="tab-section" id="sec-quickbuy">
+        <div class="content-head"><h1>Compra <em style="color:var(--laranja);font-style:normal">Rápida</em></h1><p>Produtos mais comprados — vá direto para o marketplace ou adicione ao carrinho.</p></div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="tab-section" id="sec-profile">
+        <div class="content-head"><h1>Meus <em style="color:var(--laranja);font-style:normal">Dados</em></h1><p>Informações da sua conta.</p></div>
+        <div class="card" style="padding:28px">
+          <div class="profile-grid">
+            <div class="input-group"><label>Nome</label><input type="text"  id="pNome" placeholder="Seu nome"></div>
+            <div class="input-group"><label>Empresa</label><input type="text"  id="pEmp"  placeholder="Empresa"></div>
+            <div class="input-group"><label>E-mail</label><input type="email" id="pEmail" placeholder="E-mail" readonly style="background:var(--bg)"></div>
+            <div class="input-group"><label>Telefone</label><input type="tel"   id="pTel"   placeholder="(00) 00000-0000"></div>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfile()">💾 Salvar Dados</button>
+        </div>
+        <div class="card" style="padding:28px;margin-top:16px">
+          <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:16px">Alterar Senha</h3>
+          <div class="input-group"><label>Nova senha</label><input type="password" id="pSenha" placeholder="Mínimo 6 caracteres"></div>
+          <button class="btn btn-dark" onclick="showToast('Senha atualizada!')">🔒 Atualizar Senha</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+const user = Auth.require();
+if (!user) throw new Error('redirect');
+
+// Preenche sidebar
+document.getElementById('suAvatar').textContent = user.name.charAt(0).toUpperCase();
+document.getElementById('suName').textContent   = user.name;
+document.getElementById('suEmail').textContent  = user.email;
+document.getElementById('suComp').textContent   = user.company || 'Não informado';
+document.getElementById('firstName').textContent = user.name.split(' ')[0];
+
+// Stats
+const myOrders = ORDERS.filter(o => o.userId === user.id);
+const totalGasto = myOrders.reduce((a,o) => a + o.total, 0);
+const last = myOrders.sort((a,b) => new Date(b.date)-new Date(a.date))[0];
+
+document.getElementById('sc-total').textContent    = myOrders.length;
+document.getElementById('sc-gasto').textContent    = formatBRL(totalGasto);
+if (last) {
+  document.getElementById('sc-ultimo').innerHTML   = statusBadge(last.status);
+  document.getElementById('sc-status-last').textContent = last.id + ' — ' + formatDate(last.date);
+}
+
+function renderOrdersTable(orders, targetId) {
+  const el = document.getElementById(targetId);
+  if (!orders.length) {
+    el.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--texto-fraco)">Nenhum pedido encontrado.</td></tr>';
+    return;
+  }
+  el.innerHTML = `
+    <thead><tr>
+      <th>Pedido</th><th>Data</th><th>Produtos</th><th>Total</th><th>Status</th>
+    </tr></thead>
+    <tbody>${orders.map(o => `
+    <tr>
+      <td><span class="order-id">${o.id}</span></td>
+      <td>${formatDate(o.date)}</td>
+      <td style="max-width:200px;font-size:13px;color:var(--texto-fraco)">${o.items.map(i=>i.name).join(', ')}</td>
+      <td><strong>${formatBRL(o.total)}</strong></td>
+      <td>${statusBadge(o.status)}</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+renderOrdersTable(myOrders.slice(0,3), 'overviewOrders');
+renderOrdersTable(myOrders, 'allOrders');
+
+// Quick buy
+const featured = PRODUCTS.filter(p => p.cat === 'ecommerce').slice(0,6);
+document.getElementById('quickGrid').innerHTML = featured.map(p => `
+  <div class="quick-item">
+    <div class="qi-icon">${p.icon}</div>
+    <div class="qi-info">
+      <strong>${p.name}</strong>
+      <span>${p.qty}</span>
+      <div class="mkt-links" style="margin-top:8px">
+        <a class="mkt-btn ml" href="${p.ml}" target="_blank" rel="noopener">🟡 Mercado Livre</a>
+        <a class="mkt-btn sh" href="${p.shopee}" target="_blank" rel="noopener">🟠 Shopee</a>
+      </div>
+    </div>
+    <div class="qi-price">${formatBRL(p.price)}</div>
+  </div>`).join('');
+
+// Profile form
+document.getElementById('pNome').value  = user.name;
+document.getElementById('pEmp').value   = user.company || '';
+document.getElementById('pEmail').value = user.email;
+document.getElementById('pTel').value   = user.phone || '';
+
+function saveProfile() {
+  const updated = { ...user,
+    name:    document.getElementById('pNome').value,
+    company: document.getElementById('pEmp').value,
+    phone:   document.getElementById('pTel').value
+  };
+  localStorage.setItem('pratik_user', JSON.stringify(updated));
+  showToast('Dados salvos com sucesso!');
+  document.getElementById('suName').textContent = updated.name;
+  document.getElementById('firstName').textContent = updated.name.split(' ')[0];
+  document.getElementById('suComp').textContent = updated.company;
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  document.getElementById('m-'+name).classList.add('active');
+}
+
+injectNav('cliente');
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar | Pratik Distribuidora</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body { background: var(--preto); display: flex; flex-direction: column; min-height: 100vh; }
+
+.login-wrap {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 40px 16px; position: relative; overflow: hidden;
+}
+.login-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(240,90,26,.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(240,90,26,.06) 0%, transparent 50%);
+}
+
+.login-layout { display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center; max-width: 900px; width: 100%; position: relative; z-index: 1; }
+
+/* LEFT SIDE */
+.login-brand .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 36px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.login-brand .logo em { color: var(--laranja); font-style: normal; }
+.login-brand p { font-size: 15px; color: rgba(255,255,255,.5); line-height: 1.7; margin-bottom: 32px; max-width: 340px; }
+.login-features { display: flex; flex-direction: column; gap: 14px; }
+.lf-item { display: flex; align-items: center; gap: 12px; }
+.lf-icon { width: 38px; height: 38px; border-radius: 9px; background: rgba(240,90,26,.14); border: 1px solid rgba(240,90,26,.25); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.lf-text strong { display: block; font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 1px; }
+.lf-text span   { font-size: 12px; color: rgba(255,255,255,.4); }
+.login-trust { display: flex; gap: 10px; margin-top: 28px; }
+.lt-badge { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: rgba(255,255,255,.5); }
+
+/* RIGHT SIDE — CARD */
+.login-card { background: #fff; border-radius: 18px; padding: 36px; box-shadow: 0 24px 64px rgba(0,0,0,.35); }
+.login-card h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 900; text-transform: uppercase; margin-bottom: 4px; }
+.login-card p.sub { font-size: 14px; color: var(--texto-fraco); margin-bottom: 28px; }
+
+/* Tabs */
+.tab-row { display: flex; background: var(--bg); border-radius: 9px; padding: 4px; margin-bottom: 24px; }
+.tab { flex: 1; text-align: center; padding: 9px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; color: var(--texto-fraco); border: none; background: none; }
+.tab.active { background: #fff; color: var(--preto); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+/* Demo hint */
+.demo-hint { background: var(--laranja-lt); border: 1px solid rgba(240,90,26,.2); border-radius: 9px; padding: 12px 14px; margin-bottom: 20px; font-size: 12px; color: var(--texto-fraco); }
+.demo-hint strong { color: var(--laranja); }
+.demo-user { margin-top: 6px; display: flex; gap: 8px; }
+.demo-pill { background: #fff; border: 1px solid var(--borda); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all .2s; color: var(--preto); }
+.demo-pill:hover { background: var(--laranja); color: #fff; border-color: var(--laranja); }
+
+/* Error */
+.form-error { background: #FEE2E2; border: 1px solid #FECACA; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #DC2626; margin-bottom: 16px; display: none; }
+.form-error.show { display: block; animation: fadeUp .2s ease; }
+
+.login-footer { text-align: center; margin-top: 20px; font-size: 13px; color: var(--texto-fraco); }
+.login-footer a { color: var(--laranja); font-weight: 600; cursor: pointer; }
+
+/* Cadastro */
+#formCadastro { display: none; }
+
+@media(max-width:768px){ .login-layout{grid-template-columns:1fr} .login-brand{display:none} }
+</style>
+</head>
+<body>
+
+<!-- NAV MÍNIMO -->
+<nav style="background:rgba(24,18,14,.8);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:200">
+  <div class="container" style="height:52px;display:flex;align-items:center;justify-content:space-between">
+    <a href="index.html" style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px">PRATIK <em style="color:var(--laranja);font-style:normal">Distribuidora</em></a>
+    <a href="index.html" class="btn btn-outline btn-sm" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2)">← Voltar à loja</a>
+  </div>
+</nav>
+
+<div class="login-wrap">
+  <div class="login-layout">
+
+    <!-- ESQUERDA -->
+    <div class="login-brand">
+      <div class="logo">PRATIK <em>Distribuidora</em></div>
+      <p>Acesse sua conta para gerenciar pedidos, acompanhar entregas e aproveitar preços exclusivos de atacado.</p>
+      <div class="login-features">
+        <div class="lf-item"><div class="lf-icon">📦</div><div class="lf-text"><strong>Histórico de pedidos</strong><span>Acompanhe todas as suas compras</span></div></div>
+        <div class="lf-item"><div class="lf-icon">💬</div><div class="lf-text"><strong>Orçamentos B2B</strong><span>Preços especiais para grandes volumes</span></div></div>
+        <div class="lf-item"><div class="lf-icon">🚚</div><div class="lf-text"><strong>Rastreamento de envios</strong><span>Saiba onde está seu pedido</span></div></div>
+        <div class="lf-item"><div class="lf-icon">🔒</div><div class="lf-text"><strong>Acesso seguro</strong><span>Seus dados protegidos</span></div></div>
+      </div>
+      <div class="login-trust">
+        <span class="lt-badge">🏆 Platinum ML</span>
+        <span class="lt-badge">⭐ Indicado Shopee</span>
+        <span class="lt-badge">🏗️ São Carlos SP</span>
+      </div>
+    </div>
+
+    <!-- DIREITA -->
+    <div class="login-card">
+      <h2>Bem-vindo de volta</h2>
+      <p class="sub">Entre na sua conta Pratik</p>
+
+      <div class="tab-row">
+        <button class="tab active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+        <button class="tab" id="tabCad" onclick="switchTab('cadastro')">Criar conta</button>
+      </div>
+
+      <!-- DEMO HINT -->
+      <div class="demo-hint">
+        <strong>Contas demo:</strong> clique para preencher automaticamente
+        <div class="demo-user">
+          <button class="demo-pill" onclick="fillDemo('admin@pratik.com.br','admin123')">👑 Admin</button>
+          <button class="demo-pill" onclick="fillDemo('carlos@loja.com','123456')">👤 Cliente</button>
+        </div>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="formLogin">
+        <div class="form-error" id="loginError">E-mail ou senha incorretos. Tente novamente.</div>
+        <div class="input-group">
+          <label>E-mail</label>
+          <input type="email" id="loginEmail" placeholder="seu@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="input-group">
+          <label>Senha</label>
+          <input type="password" id="loginPass" placeholder="Sua senha" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()" id="loginBtn">Entrar →</button>
+        <div class="login-footer">
+          Não tem conta? <a onclick="switchTab('cadastro')">Cadastre-se grátis</a>
+        </div>
+      </div>
+
+      <!-- FORM CADASTRO -->
+      <div id="formCadastro">
+        <div class="form-error" id="cadError">Preencha todos os campos.</div>
+        <div class="input-group"><label>Nome completo</label><input type="text" id="cadNome" placeholder="Seu nome"></div>
+        <div class="input-group"><label>Empresa</label><input type="text" id="cadEmp" placeholder="Nome da empresa"></div>
+        <div class="input-group"><label>E-mail</label><input type="email" id="cadEmail" placeholder="seu@email.com"></div>
+        <div class="input-group"><label>Senha</label><input type="password" id="cadPass" placeholder="Mínimo 6 caracteres"></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doRegister()">Criar Conta →</button>
+        <div class="login-footer">
+          Já tem conta? <a onclick="switchTab('login')">Entrar</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script>
+// Redireciona se já logado
+const u = Auth.current();
+if (u) window.location.href = u.role === 'admin' ? 'dashboard.html' : 'cliente.html';
+
+function switchTab(t) {
+  document.getElementById('formLogin').style.display    = t==='login'    ? 'block' : 'none';
+  document.getElementById('formCadastro').style.display = t==='cadastro' ? 'block' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active', t==='login');
+  document.getElementById('tabCad').classList.toggle('active',   t==='cadastro');
+}
+
+function fillDemo(email, pass) {
+  document.getElementById('loginEmail').value = email;
+  document.getElementById('loginPass').value  = pass;
+  switchTab('login');
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  const err   = document.getElementById('loginError');
+  const btn   = document.getElementById('loginBtn');
+
+  if (!email || !pass) { err.classList.add('show'); return; }
+
+  btn.textContent = 'Entrando...'; btn.disabled = true;
+
+  setTimeout(() => {
+    const user = Auth.login(email, pass);
+    if (!user) {
+      err.classList.add('show'); btn.textContent = 'Entrar →'; btn.disabled = false;
+    } else {
+      btn.textContent = '✓ Bem-vindo(a), ' + user.name.split(' ')[0] + '!';
+      btn.style.background = '#16A34A';
+      setTimeout(() => {
+        window.location.href = user.role === 'admin' ? 'dashboard.html' : 'cliente.html';
+      }, 700);
+    }
+  }, 600);
+}
+
+function doRegister() {
+  const nome  = document.getElementById('cadNome').value.trim();
+  const emp   = document.getElementById('cadEmp').value.trim();
+  const email = document.getElementById('cadEmail').value.trim();
+  const pass  = document.getElementById('cadPass').value;
+  const err   = document.getElementById('cadError');
+
+  if (!nome || !email || !pass || pass.length < 6) { err.textContent = 'Preencha todos os campos (senha mín. 6 chars).'; err.classList.add('show'); return; }
+  err.classList.remove('show');
+
+  // Simula cadastro — salva no localStorage como sessão temporária
+  const newUser = { id: Date.now(), name: nome, email, role: 'client', company: emp || 'Não informado', phone: '', since: new Date().toISOString().slice(0,10), orders: 0 };
+  localStorage.setItem('pratik_user', JSON.stringify(newUser));
+  showToast('Conta criada! Bem-vindo(a), ' + nome.split(' ')[0] + '!');
+  setTimeout(() => window.location.href = 'cliente.html', 1000);
+}
+</script>
+</body>
+</html>
