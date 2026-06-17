@@ -4,177 +4,225 @@
 // ══════════════════════════════════════════════════════════
 
 // ── PRODUTOS ────────────────────────────────────────────────
+const ML   = 'https://lista.mercadolivre.com.br/_CustId_270921869';
+const SHOP = 'https://shopee.com.br/pratikdist';
+const SHEIN = 'https://br.shein.com/store/home?store_code=8927176978';
+
 const PRODUCTS = [
+  // ── ENVELOPES DE SEGURANÇA ──────────────────────────────
   {
-    id: 1, name: 'Envelope Segurança 15×20cm', cat: 'ecommerce',
-    price: 49.90, qty: '100 unidades', icon: '📦',
-    badge: 'hot', stars: 4.9, reviews: 321,
-    specs: ['🛡️ Lacre', '🌑 Opaco', '🏗️ Tripla'],
+    id: 1, name: 'Envelope Segurança 15×20cm', cat: 'envelope',
+    price: 29.90, qty: '100 unidades', icon: '📦',
+    badge: 'hot', stars: 4.8, reviews: 321,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '100 un', unit: 0.50 }, { qty: '500 un', unit: 0.45 },
-      { qty: '1.000 un', unit: 0.40 }, { qty: '5.000 un', unit: 0.35 }
+      { qty: '100 un', unit: 0.30 }, { qty: '250 un', unit: 0.27 },
+      { qty: '500 un', unit: 0.24 }, { qty: '1.000 un', unit: 0.21 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 49.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 52.90, url: 'https://shopee.com.br/pratikdist/123456789' },
-      { id: 'shein',  name: 'Shein',         price: 51.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 29.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 31.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 30.90, url: SHEIN }
     ]
   },
   {
-    id: 2, name: 'Envelope Segurança 20×28cm', cat: 'ecommerce',
+    id: 2, name: 'Envelope Segurança 20×25cm', cat: 'envelope',
+    price: 34.90, qty: '100 unidades', icon: '📦',
+    badge: null, stars: 4.8, reviews: 187,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
+    vol: [
+      { qty: '100 un', unit: 0.35 }, { qty: '250 un', unit: 0.31 },
+      { qty: '500 un', unit: 0.28 }, { qty: '1.000 un', unit: 0.25 }
+    ],
+    platforms: [
+      { id: 'ml',     name: 'Mercado Livre', price: 36.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 34.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 35.90, url: SHEIN }
+    ]
+  },
+  {
+    id: 3, name: 'Envelope Segurança 20×30cm', cat: 'envelope',
+    price: 39.90, qty: '100 unidades', icon: '📬',
+    badge: 'hot', stars: 4.8, reviews: 445,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
+    vol: [
+      { qty: '100 un', unit: 0.40 }, { qty: '250 un', unit: 0.36 },
+      { qty: '500 un', unit: 0.32 }, { qty: '1.000 un', unit: 0.28 }
+    ],
+    platforms: [
+      { id: 'ml',     name: 'Mercado Livre', price: 39.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 42.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 41.90, url: SHEIN }
+    ]
+  },
+  {
+    id: 4, name: 'Envelope Segurança 26×36cm', cat: 'envelope',
+    price: 49.90, qty: '100 unidades', icon: '📬',
+    badge: 'sale', stars: 4.8, reviews: 312,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
+    vol: [
+      { qty: '100 un', unit: 0.50 }, { qty: '250 un', unit: 0.45 },
+      { qty: '500 un', unit: 0.40 }, { qty: '1.000 un', unit: 0.35 }
+    ],
+    platforms: [
+      { id: 'ml',     name: 'Mercado Livre', price: 52.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 49.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 51.90, url: SHEIN }
+    ]
+  },
+  {
+    id: 5, name: 'Envelope Segurança 30×40cm', cat: 'envelope',
     price: 59.90, qty: '100 unidades', icon: '📬',
-    badge: 'sale', stars: 4.8, reviews: 187,
-    specs: ['🛡️ Lacre', '🌑 Opaco', '🏗️ Tripla'],
+    badge: 'hot', stars: 4.8, reviews: 528,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '100 un', unit: 0.60 }, { qty: '500 un', unit: 0.54 },
-      { qty: '1.000 un', unit: 0.48 }, { qty: '5.000 un', unit: 0.42 }
+      { qty: '100 un', unit: 0.60 }, { qty: '250 un', unit: 0.54 },
+      { qty: '500 un', unit: 0.48 }, { qty: '1.000 un', unit: 0.42 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 62.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 59.90, url: 'https://shopee.com.br/pratikdist/234567890' },
-      { id: 'shein',  name: 'Shein',         price: 61.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 59.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 63.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 61.90, url: SHEIN }
     ]
   },
   {
-    id: 3, name: 'Saco E-commerce 30×42cm', cat: 'ecommerce',
-    price: 67.90, qty: '100 unidades', icon: '🛍️',
-    badge: 'hot', stars: 4.9, reviews: 445,
-    specs: ['🛡️ Lacre', '🌑 Opaco'],
+    id: 6, name: 'Envelope Segurança 32×40cm', cat: 'envelope',
+    price: 64.90, qty: '100 unidades', icon: '📬',
+    badge: null, stars: 4.8, reviews: 203,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '100 un', unit: 0.68 }, { qty: '500 un', unit: 0.60 },
-      { qty: '1.000 un', unit: 0.54 }, { qty: '5.000 un', unit: 0.48 }
+      { qty: '100 un', unit: 0.65 }, { qty: '250 un', unit: 0.58 },
+      { qty: '500 un', unit: 0.52 }, { qty: '1.000 un', unit: 0.46 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 67.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 71.90, url: 'https://shopee.com.br/pratikdist/345678901' },
-      { id: 'shein',  name: 'Shein',         price: 69.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 67.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 64.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 66.90, url: SHEIN }
     ]
   },
   {
-    id: 4, name: 'Kit 1000 Envelopes Mix', cat: 'ecommerce',
-    price: 189.90, qty: '1000 un. variados', icon: '🎁',
-    badge: 'sale', stars: 5.0, reviews: 92,
-    specs: ['🔥 Mais vendido'],
+    id: 7, name: 'Envelope Segurança 40×40cm', cat: 'envelope',
+    price: 74.90, qty: '100 unidades', icon: '🛍️',
+    badge: null, stars: 4.8, reviews: 178,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '1 kit', unit: 0.19 }, { qty: '5 kits', unit: 0.17 },
-      { qty: '10 kits', unit: 0.15 }
+      { qty: '100 un', unit: 0.75 }, { qty: '250 un', unit: 0.67 },
+      { qty: '500 un', unit: 0.60 }, { qty: '1.000 un', unit: 0.53 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 195.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 189.90, url: 'https://shopee.com.br/pratikdist/456789012' },
-      { id: 'shein',  name: 'Shein',         price: 192.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 74.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 78.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 76.90, url: SHEIN }
     ]
   },
   {
-    id: 5, name: 'Desinfetante 5L Floral', cat: 'limpeza',
-    price: 16.73, qty: 'Galão 5 litros', icon: '🧴',
-    badge: 'new', stars: 4.7, reviews: 203, specs: [],
+    id: 8, name: 'Envelope Segurança 50×40cm', cat: 'envelope',
+    price: 84.90, qty: '100 unidades', icon: '🛍️',
+    badge: null, stars: 4.8, reviews: 142,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '1 galão', unit: 16.73 }, { qty: '6 galões', unit: 14.50 },
-      { qty: '12 galões', unit: 12.90 }
+      { qty: '100 un', unit: 0.85 }, { qty: '250 un', unit: 0.76 },
+      { qty: '500 un', unit: 0.68 }, { qty: '1.000 un', unit: 0.60 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 16.73, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 17.90, url: 'https://shopee.com.br/pratikdist/567890123' },
-      { id: 'shein',  name: 'Shein',         price: 17.50, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 87.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 84.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 86.90, url: SHEIN }
     ]
   },
   {
-    id: 6, name: 'Sabonete Hidratante 5L', cat: 'limpeza',
-    price: 22.76, qty: 'Galão 5 litros', icon: '🪥',
-    badge: null, stars: 4.8, reviews: 156, specs: [],
+    id: 9, name: 'Envelope Segurança 40×60cm', cat: 'envelope',
+    price: 94.90, qty: '100 unidades', icon: '🛍️',
+    badge: 'new', stars: 4.8, reviews: 89,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '1 galão', unit: 22.76 }, { qty: '6 galões', unit: 19.90 },
-      { qty: '12 galões', unit: 17.50 }
+      { qty: '100 un', unit: 0.95 }, { qty: '250 un', unit: 0.85 },
+      { qty: '500 un', unit: 0.76 }, { qty: '1.000 un', unit: 0.67 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 24.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 22.76, url: 'https://shopee.com.br/pratikdist/678901234' },
-      { id: 'shein',  name: 'Shein',         price: 23.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 97.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 94.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 96.90, url: SHEIN }
     ]
   },
   {
-    id: 7, name: 'Limpador Multiuso 5L', cat: 'limpeza',
-    price: 20.17, qty: 'Galão 5 litros', icon: '✨',
-    badge: 'sale', stars: 4.9, reviews: 289, specs: [],
+    id: 10, name: 'Envelope Segurança 50×60cm', cat: 'envelope',
+    price: 119.90, qty: '100 unidades', icon: '🛍️',
+    badge: 'new', stars: 4.8, reviews: 54,
+    specs: ['🛡️ Lacre', '🌑 Opaco', '⚡ COEX'],
     vol: [
-      { qty: '1 galão', unit: 20.17 }, { qty: '6 galões', unit: 17.80 },
-      { qty: '12 galões', unit: 15.90 }
+      { qty: '100 un', unit: 1.20 }, { qty: '1.000 un', unit: 0.95 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 20.17, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 21.90, url: 'https://shopee.com.br/pratikdist/789012345' },
-      { id: 'shein',  name: 'Shein',         price: 20.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 119.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 124.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 121.90, url: SHEIN }
+    ]
+  },
+  // ── SACOS DE LIXO ──────────────────────────────────────
+  {
+    id: 11, name: 'Saco de Lixo 50 Litros', cat: 'saco',
+    price: 18.90, qty: '50 unidades · PEBD', icon: '🗑️',
+    badge: null, stars: 4.8, reviews: 203, specs: ['♻️ PEBD'],
+    vol: [
+      { qty: '50 un', unit: 0.38 }, { qty: '100 un', unit: 0.34 }
+    ],
+    platforms: [
+      { id: 'ml',     name: 'Mercado Livre', price: 18.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 20.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 19.90, url: SHEIN }
     ]
   },
   {
-    id: 8, name: 'Caixa Papelão 30×20×15cm', cat: 'embalagens',
-    price: 3.49, qty: 'Unidade avulsa', icon: '📫',
-    badge: 'new', stars: 4.7, reviews: 97, specs: [],
+    id: 12, name: 'Saco de Lixo 60 Litros', cat: 'saco',
+    price: 22.90, qty: '50 unidades · PEBD', icon: '🗑️',
+    badge: null, stars: 4.8, reviews: 167, specs: ['♻️ PEBD'],
     vol: [
-      { qty: '10 un', unit: 3.49 }, { qty: '50 un', unit: 2.90 },
-      { qty: '100 un', unit: 2.50 }
+      { qty: '50 un', unit: 0.46 }, { qty: '100 un', unit: 0.41 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 3.49, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 3.79, url: 'https://shopee.com.br/pratikdist/890123456' },
-      { id: 'shein',  name: 'Shein',         price: 3.59, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 24.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 22.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 23.90, url: SHEIN }
     ]
   },
   {
-    id: 9, name: 'Saco de Lixo 100L 50un', cat: 'embalagens',
-    price: 34.90, qty: '50 unidades reforçado', icon: '🗑️',
-    badge: 'hot', stars: 4.8, reviews: 312, specs: [],
+    id: 13, name: 'Saco de Lixo 100 Litros', cat: 'saco',
+    price: 32.90, qty: '50 unidades · PEBD', icon: '🗑️',
+    badge: 'hot', stars: 4.8, reviews: 389, specs: ['♻️ PEBD'],
     vol: [
-      { qty: '1 pct', unit: 34.90 }, { qty: '5 pcts', unit: 29.90 },
-      { qty: '10 pcts', unit: 26.90 }
+      { qty: '50 un', unit: 0.66 }, { qty: '100 un', unit: 0.59 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 36.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 34.90, url: 'https://shopee.com.br/pratikdist/901234567' },
-      { id: 'shein',  name: 'Shein',         price: 35.90, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 32.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 35.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 34.90, url: SHEIN }
     ]
   },
   {
-    id: 10, name: 'Lustra Móveis 200ml', cat: 'utilidades',
-    price: 5.99, qty: '200ml Lavanda', icon: '🪑',
-    badge: 'new', stars: 4.6, reviews: 78, specs: [],
+    id: 14, name: 'Saco de Lixo 200 Litros', cat: 'saco',
+    price: 44.90, qty: '50 unidades · PEBD', icon: '🗑️',
+    badge: null, stars: 4.8, reviews: 134, specs: ['♻️ PEBD'],
     vol: [
-      { qty: '1 un', unit: 5.99 }, { qty: '12 un', unit: 5.20 },
-      { qty: '24 un', unit: 4.80 }
+      { qty: '50 un', unit: 0.90 }, { qty: '100 un', unit: 0.80 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 5.99, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 6.49, url: 'https://shopee.com.br/pratikdist/012345678' },
-      { id: 'shein',  name: 'Shein',         price: 6.20, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 47.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 44.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 46.90, url: SHEIN }
     ]
   },
   {
-    id: 11, name: 'Cloro Ativo Líquido 5L', cat: 'limpeza',
-    price: 19.78, qty: 'Galão 5 litros', icon: '🫧',
-    badge: null, stars: 4.7, reviews: 134, specs: [],
+    id: 15, name: 'Saco de Lixo 300 Litros', cat: 'saco',
+    price: 64.90, qty: '50 unidades · PEBD', icon: '🗑️',
+    badge: 'sale', stars: 4.8, reviews: 98, specs: ['♻️ PEBD'],
     vol: [
-      { qty: '1 galão', unit: 19.78 }, { qty: '6 galões', unit: 17.50 },
-      { qty: '12 galões', unit: 15.90 }
+      { qty: '50 un', unit: 1.30 }, { qty: '100 un', unit: 1.16 }
     ],
     platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 21.90, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 19.78, url: 'https://shopee.com.br/pratikdist/112233445' },
-      { id: 'shein',  name: 'Shein',         price: 20.50, url: 'https://br.shein.com/store/home?store_code=8927176978' }
-    ]
-  },
-  {
-    id: 12, name: 'Amaciante 5L Classic Blue', cat: 'limpeza',
-    price: 12.49, qty: 'Galão 5 litros', icon: '💧',
-    badge: 'sale', stars: 4.8, reviews: 201, specs: [],
-    vol: [
-      { qty: '1 galão', unit: 12.49 }, { qty: '6 galões', unit: 10.90 },
-      { qty: '12 galões', unit: 9.50 }
-    ],
-    platforms: [
-      { id: 'ml',     name: 'Mercado Livre', price: 12.49, url: 'https://lista.mercadolivre.com.br/_CustId_270921869' },
-      { id: 'shopee', name: 'Shopee',        price: 13.90, url: 'https://shopee.com.br/pratikdist/223344556' },
-      { id: 'shein',  name: 'Shein',         price: 13.20, url: 'https://br.shein.com/store/home?store_code=8927176978' }
+      { id: 'ml',     name: 'Mercado Livre', price: 64.90, url: ML },
+      { id: 'shopee', name: 'Shopee',        price: 68.90, url: SHOP },
+      { id: 'shein',  name: 'Shein',         price: 66.90, url: SHEIN }
     ]
   }
 ];
@@ -291,7 +339,9 @@ function injectNav(activePage) {
   if (!nav) return;
   nav.innerHTML = `
     <div class="sn-inner">
-      <a class="sn-logo" href="index.html" id="navLogo">PRATIK <em>Distribuidora</em></a>
+      <a class="sn-logo" href="index.html" style="display:flex;align-items:center;padding:4px 0">
+        <img src="logo.png" alt="Pratik Distribuidora" style="height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1)">
+      </a>
       <div class="sn-links">
         <a href="index.html" class="${activePage==='loja'?'active':''}">🛍️ Loja</a>
         ${user?.role === 'admin' ? `<a href="dashboard.html" class="${activePage==='dash'?'active':''}">📊 Dashboard</a>` : ''}
