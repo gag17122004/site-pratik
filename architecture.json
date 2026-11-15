@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-11-15",
+  "generated_by": "Claude (análise estática do código em main, clones shallow)",
+  "repo": "site-pratik",
+  "nome": "Pratik Distribuidora — Site Vitrine",
+  "stack": "HTML+CSS+JS puro, sem backend",
+  "proposito": "Site institucional/vitrine com comparador de preço entre ML/Shopee/Shein, calculadora de envelope e área de cliente demo.",
+  "arquivos": [
+    "index.html (hero, catálogo, calculadora)",
+    "login.html",
+    "cliente.html",
+    "dashboard.html",
+    "shared.css",
+    "shared.js (dados PRODUCTS/USERS/ORDERS + Auth + Cart, tudo em localStorage)"
+  ],
+  "dados": "Catálogo de produtos hardcoded em shared.js (array PRODUCTS); usuários demo também hardcoded (admin@pratik.com.br, carlos@loja.com, ana@marketplace.com — senhas em texto puro, mas é explicitamente 'Autenticação demo').",
+  "pendencias_e_achados": [
+    "Sem backend real — qualquer alteração de preço/catálogo exige editar o array PRODUCTS no código.",
+    "Login e carrinho são 100% client-side (localStorage) — adequado para vitrine/demo, não para produção com pedidos reais."
+  ]
+}
